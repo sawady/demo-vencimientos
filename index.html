@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de vencimientos: de la planilla al sistema</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%235b3fa0'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="description" content="Ejemplo de una planilla de vencimientos de un estudio contable convertida en un sistema web. Todos los datos son inventados.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="tapa">
+  <h1>Esta planilla de vencimientos ahora es un sistema</h1>
+  <p>Es un ejemplo con un estudio, clientes y CUIT inventados. Probá lo que quieras: los cambios quedan solo en tu navegador.</p>
+  <nav class="solapas" aria-label="Qué ver">
+    <button type="button" id="ver-sistema" aria-pressed="true">El sistema</button>
+    <button type="button" id="ver-planilla" aria-pressed="false">La planilla original</button>
+  </nav>
+</header>
+<main>
+  <section id="sistema" aria-label="El sistema">
+    <div class="barra">
+      <nav aria-label="Secciones del sistema">
+        <button type="button" id="ir-agenda" aria-pressed="true">Vencimientos</button>
+        <button type="button" id="ir-clientes" aria-pressed="false">Clientes</button>
+      </nav>
+      <button type="button" class="texto" id="reiniciar">Volver a los datos del ejemplo</button>
+    </div>
+    <p id="mensaje" role="status"></p>
+    <div id="agenda">
+      <div class="filtros">
+        <div class="estados" id="estados" role="group" aria-label="Estado"></div>
+        <label>Responsable <select id="f-responsable"></select></label>
+        <label>Impuesto <select id="f-impuesto"></select></label>
+        <label>Cliente <input type="search" id="f-cliente" placeholder="Buscar"></label>
+      </div>
+      <div id="lista"></div>
+    </div>
+    <div id="clientes" hidden></div>
+  </section>
+  <section id="planilla" aria-label="La planilla original" hidden></section>
+</main>
+<footer>
+  <div>
+    <h2>¿Tenés una planilla así?</h2>
+    <p>Mandámela con los datos borrados o inventados, y un video corto mostrando cómo la usás. Te respondo por mail si conviene pasarla y qué incluiría.</p>
+    <a class="boton" id="contacto" href="mailto:federico.sawady@ragnagrok.com?subject=Tengo%20una%20planilla%20para%20pasar%20a%20sistema&amp;body=Hola%20Federico%2C%0A%0ALa%20planilla%20hace%20esto%3A%0A%0ALa%20usamos%20estas%20personas%3A%0A%0ALo%20que%20m%C3%A1s%20tiempo%20nos%20lleva%3A%0A">Mandar mi planilla</a>
+  </div>
+  <p class="nota">Las fechas siguen la regla general de ARCA y de la Comisión Arbitral, sin prórrogas ni feria fiscal. Son para mostrar cómo funciona: no las uses para presentar. Hecho por Federico Sawady.</p>
+</footer>
+<dialog id="aviso" aria-labelledby="aviso-titulo">
+  <form method="dialog">
+    <h2 id="aviso-titulo">Aviso para el cliente</h2>
+    <textarea id="aviso-texto" rows="7" aria-label="Texto del aviso"></textarea>
+    <p><button type="button" class="boton" id="copiar">Copiar texto</button> <button class="texto">Cerrar</button></p>
+  </form>
+</dialog>
+<script src="reglas.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
